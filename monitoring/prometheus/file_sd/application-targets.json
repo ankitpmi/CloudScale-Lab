@@ -1,0 +1,15 @@
+[
+  {
+    "targets": [
+      "app-server-6:3000",
+      "app-server-5:3000",
+      "app-server-4:3000",
+      "app-server-3:3000",
+      "app-server-2:3000",
+      "app-server-1:3000"
+    ],
+    "labels": {
+      "environment": "local"
+    }
+  }
+]

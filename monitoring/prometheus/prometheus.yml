@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # Dynamically discovered application containers
+  - job_name: "cloudscale-app"
+    metrics_path: /metrics
+    file_sd_configs:
+      - files:
+          - "/etc/prometheus/file_sd/*.json"
+        refresh_interval: 5s
+
+  # Prometheus self-monitoring
+  - job_name: "prometheus"
+    static_configs:
+      - targets:
+          - "localhost:9090"
+
+  # Container resource monitoring
+  - job_name: "cadvisor"
+    static_configs:
+      - targets:
+          - "cloudscale-cadvisor:8080"
+
+  # CloudScale scaling controller metadata exporter
+  - job_name: "cloudscale-controller"
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - "host.docker.internal:9100"
